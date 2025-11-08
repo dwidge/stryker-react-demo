@@ -1,12 +1,6 @@
 import { useState } from "react";
-
-const fetchMessage = (): Promise<string> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve("Hello from the async world!");
-    }, 1000);
-  });
-};
+import { asyncMessageContainerStyle } from "./AsyncMessage.styles";
+import { fetchMessage } from "./fetchMessage";
 
 function AsyncMessage() {
   const [message, setMessage] = useState<string | null>(null);
@@ -27,14 +21,7 @@ function AsyncMessage() {
   };
 
   return (
-    <div
-      style={{
-        border: "1px solid #ccc",
-        padding: "1rem",
-        margin: "1rem",
-        borderRadius: "8px",
-      }}
-    >
+    <div style={asyncMessageContainerStyle}>
       <h2>Async Message Component</h2>
       <button onClick={handleClick} disabled={isLoading}>
         {isLoading ? "Fetching..." : "Fetch Async Message"}

@@ -1,4 +1,3 @@
-// @ts-check
 const config = {
   _comment:
     "This config was generated using 'stryker init'. Please take a look at: https://stryker-mutator.io/docs/stryker-js/configuration/ for more information.",
@@ -9,5 +8,11 @@ const config = {
     "Take a look at https://stryker-mutator.io/docs/stryker-js/vitest-runner for information about the vitest plugin.",
   coverageAnalysis: "perTest",
   plugins: ["@stryker-mutator/vitest-runner"],
+  mutate: [
+    "src/**/*.ts*",
+    "!src/**/*.test.ts*",
+    "!src/**/*.styles.ts*",
+    "!src/main.tsx",
+  ],
 };
 export default config;
