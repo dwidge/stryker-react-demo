@@ -9,6 +9,7 @@ export default defineConfig({
       },
     }),
   ],
+  resolve: { tsconfigPaths: true },
   test: {
     environment: "jsdom",
     setupFiles: "./setupTests.ts",

@@ -1,0 +1,95 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --color-text: #213547;
+  --color-background: #ffffff;
+  --color-background-start: #f7f8fa;
+  --color-background-end: #e2e5ec;
+  --color-primary: #646cff;
+  --color-primary-hover: #747bff;
+  --color-button-bg: #f9f9f9;
+  --color-button-border-hover: #646cff;
+  --color-border: #e0e0e0;
+  --color-border-strong: #444;
+
+  color-scheme: light dark;
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: rgba(255, 255, 255, 0.87);
+    --color-background: #242424;
+    --color-background-start: #2d3036;
+    --color-background-end: #1a1a1a;
+    --color-primary-hover: #535bf2;
+    --color-button-bg: #1a1a1a;
+    --color-border: #333;
+    --color-border-strong: #444;
+  }
+}
+
+a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  min-width: 240px;
+  min-height: 100vh;
+  background-image: linear-gradient(
+    to bottom right,
+    var(--color-background-start),
+    var(--color-background-end)
+  );
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--color-button-bg);
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: var(--color-button-border-hover);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.self-end {
+  align-self: flex-end;
+}
+
+.mt-sm {
+  margin-top: 0.5rem;
+}

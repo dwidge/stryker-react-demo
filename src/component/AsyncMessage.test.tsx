@@ -25,7 +25,7 @@ describe("AsyncMessage", () => {
       () =>
         new Promise((resolve) => {
           setTimeout(() => resolve("Hello from the async world!"), 1000);
-        })
+        }),
     );
   });
 
@@ -37,7 +37,7 @@ describe("AsyncMessage", () => {
   it("renders with initial state (no message, not loading)", () => {
     render(<AsyncMessage />);
     expect(
-      screen.getByRole("button", { name: /fetch async message/i })
+      screen.getByRole("button", { name: /fetch async message/i }),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("loading-status")).not.toBeInTheDocument();
     expect(screen.queryByTestId("async-message")).not.toBeInTheDocument();
@@ -52,7 +52,7 @@ describe("AsyncMessage", () => {
     fireEvent.click(fetchButton);
 
     expect(screen.getByTestId("loading-status")).toHaveTextContent(
-      "Loading..."
+      "Loading...",
     );
     expect(fetchButton).toHaveTextContent("Fetching...");
     expect(fetchButton).toBeDisabled();
@@ -62,7 +62,7 @@ describe("AsyncMessage", () => {
 
     expect(mockFetchMessage).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("async-message")).toHaveTextContent(
-      "Hello from the async world!"
+      "Hello from the async world!",
     );
     expect(screen.queryByTestId("loading-status")).not.toBeInTheDocument();
     expect(fetchButton).toHaveTextContent("Fetch Async Message");
@@ -72,7 +72,7 @@ describe("AsyncMessage", () => {
   it("shows error message if fetching fails", async () => {
     const errorMsg = "Something went wrong!";
     mockFetchMessage.mockImplementationOnce(() =>
-      Promise.reject(new Error(errorMsg))
+      Promise.reject(new Error(errorMsg)),
     );
 
     render(<AsyncMessage />);
@@ -83,7 +83,7 @@ describe("AsyncMessage", () => {
     fireEvent.click(fetchButton);
 
     expect(screen.getByTestId("loading-status")).toHaveTextContent(
-      "Loading..."
+      "Loading...",
     );
     expect(fetchButton).toHaveTextContent("Fetching...");
     expect(fetchButton).toBeDisabled();
@@ -92,7 +92,7 @@ describe("AsyncMessage", () => {
 
     expect(mockFetchMessage).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("async-message")).toHaveTextContent(
-      "Failed to fetch message."
+      "Failed to fetch message.",
     );
     expect(screen.queryByTestId("loading-status")).not.toBeInTheDocument();
     expect(fetchButton).toHaveTextContent("Fetch Async Message");
